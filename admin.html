@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>운영자 결과판 | 우리 부부 왜 이래?</title>
+    <meta name="description" content="부부 아카데미 설문 제출 결과를 확인하는 운영자 대시보드" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=5" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
+    <script src="./admin.js?v=5" defer></script>
+  </head>
+  <body>
+    <div class="background-glow glow-left"></div>
+    <div class="background-glow glow-right"></div>
+    <div class="page-shell admin-shell">
+      <header class="admin-hero">
+        <section class="hero-copy">
+          <p class="eyebrow">운영자 결과판</p>
+          <h2>제출된 부부 응답을 한눈에 확인하세요</h2>
+          <p class="hero-lead">
+            최근 제출 순으로 결과를 보며, 관계 온도 평균과 축복 선언 참여 여부까지 함께
+            파악할 수 있습니다. 필요한 경우 JSON 또는 CSV로 내려받을 수 있습니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-secondary" href="./index.html">참가자 화면으로 돌아가기</a>
+          </div>
+        </section>
+
+        <aside class="admin-summary">
+          <section class="metrics-card">
+            <p class="metric-label">운영 안내</p>
+            <p class="metric-help" id="adminMode">
+              로딩 중입니다. 서버의 관리자 보호 설정을 확인하고 있어요.
+            </p>
+          </section>
+          <section class="metrics-card">
+            <p class="metric-label">화면 상태</p>
+            <p class="status-line" id="adminStatus">제출 목록을 불러오는 중...</p>
+          </section>
+        </aside>
+      </header>
+
+      <main class="content">
+        <section class="admin-login-card" id="loginCard" hidden>
+          <div class="activity-header">
+            <div>
+              <p class="section-kicker">관리자 로그인</p>
+              <h2>운영 비밀번호를 입력해 주세요</h2>
+            </div>
+          </div>
+          <p class="activity-description">
+            이 화면은 민감한 응답을 포함할 수 있으므로 비밀번호가 설정된 경우 로그인 후에만
+            열립니다.
+          </p>
+          <div class="stack-fields">
+            <label class="field">
+              <span>관리자 비밀번호</span>
+              <input id="adminPassword" type="password" placeholder="운영 비밀번호 입력" />
+            </label>
+            <button class="button button-primary" id="loginButton" type="button">결과판 열기</button>
+            <p class="submit-status" id="loginStatus">비밀번호를 입력하면 결과판을 불러옵니다.</p>
+          </div>
+        </section>
+
+        <section class="admin-login-card" id="staticNotice" hidden>
+          <div class="activity-header">
+            <div>
+              <p class="section-kicker">정적 배포 안내</p>
+              <h2>이 페이지는 GitHub Pages 배포본에서는 비활성화됩니다</h2>
+            </div>
+          </div>
+          <p class="activity-description">
+            운영자 결과판은 제출 저장 API가 필요한 기능이라서 GitHub Pages 정적 호스팅에서는
+            동작하지 않습니다. 참가자용 활동 페이지는 계속 사용할 수 있지만, 응답 수집과 관리자
+            집계는 로컬 서버 버전 또는 별도 백엔드 배포가 필요합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-secondary" href="./index.html">참가자 화면으로 돌아가기</a>
+          </div>
+        </section>
+
+        <section id="dashboard" hidden>
+          <div class="admin-metrics">
+            <article class="metrics-card">
+              <p class="metric-label">총 제출 수</p>
+              <strong id="metricTotal">0</strong>
+            </article>
+            <article class="metrics-card">
+              <p class="metric-label">평균 관계 온도</p>
+              <strong id="metricScore">-</strong>
+            </article>
+            <article class="metrics-card">
+              <p class="metric-label">오늘 제출</p>
+              <strong id="metricToday">0</strong>
+            </article>
+            <article class="metrics-card">
+              <p class="metric-label">축복 선언 포함</p>
+              <strong id="metricBlessing">0</strong>
+            </article>
+          </div>
+
+          <div class="dashboard-panels">
+            <section class="admin-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="section-kicker">제출 목록</p>
+                  <h3>최근 제출</h3>
+                </div>
+              </div>
+              <div class="panel-toolbar">
+                <input id="searchInput" type="search" placeholder="이름, 닉네임, 조/소속 검색" />
+                <div class="toolbar-actions">
+                  <button class="button button-secondary" id="refreshButton" type="button">
+                    새로고침
+                  </button>
+                  <button class="button button-secondary" id="exportCsv" type="button">
+                    CSV 내보내기
+                  </button>
+                  <button class="button button-secondary" id="exportJson" type="button">
+                    JSON 내보내기
+                  </button>
+                </div>
+              </div>
+              <div class="submission-list" id="submissionList"></div>
+            </section>
+
+            <section class="admin-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="section-kicker">상세 보기</p>
+                  <h3>선택한 제출본</h3>
+                </div>
+              </div>
+              <div class="detail-empty" id="detailEmpty">
+                왼쪽 제출 목록에서 한 부부를 선택하면 활동지별 응답을 자세히 볼 수 있습니다.
+              </div>
+              <div id="detailView" hidden>
+                <div class="detail-list" id="detailMeta"></div>
+                <div class="detail-groups" id="detailGroups"></div>
+                <div class="toolbar-actions" style="margin-top: 18px">
+                  <button class="button button-tertiary" id="deleteSubmission" type="button">
+                    이 제출 삭제
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

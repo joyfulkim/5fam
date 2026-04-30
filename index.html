@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>우리 부부 왜 이래? | 참가 정보</title>
+    <meta
+      name="description"
+      content="부부 아카데미 '우리 부부 왜 이래?' 참가자 정보 입력 랜딩 페이지"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=5" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
+    <script src="./app.js?v=5" defer></script>
+  </head>
+  <body data-page="landing">
+    <div class="background-glow glow-left"></div>
+    <div class="background-glow glow-right"></div>
+    <div class="page-shell">
+      <header class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">부부 아카데미</p>
+          <h1>우리 부부 왜 이래?</h1>
+          <p class="hero-lead">
+            다섯 장의 활동지와 DISC 검사를 한 장씩 천천히 지나가며 서로를 더 깊이 이해하는
+            시간입니다. 먼저 참가자 정보를 적고, 우리 부부만의 흐름으로 차분히 시작해 보세요.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#participant">참가 정보 입력하기</a>
+            <a class="button button-secondary" href="#overview">오늘의 흐름 보기</a>
+          </div>
+          <div class="hero-note">
+            <strong>오늘의 문장</strong>
+            <span>진단보다 이해, 해결보다 연결</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="현재 진행 현황">
+          <section class="metric-card">
+            <p class="metric-label">전체 진행률</p>
+            <div class="metric-value-row">
+              <strong id="progressValue">0%</strong>
+              <span id="completionCount">0 / 6 활동 완료</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p class="metric-help" id="progressLabel">
+              아직 시작 전이에요. 먼저 참가자 정보를 적고 활동지 1부터 시작해 보세요.
+            </p>
+          </section>
+
+          <section class="metric-card accent-card">
+            <p class="metric-label">관계 온도 체크</p>
+            <div class="score-ring">
+              <strong id="connectionScore">-</strong>
+              <span>/ 5.0</span>
+            </div>
+            <p class="metric-help" id="connectionMessage">
+              활동지 1을 작성하면 현재 대화의 온도를 가볍게 확인할 수 있어요.
+            </p>
+          </section>
+
+          <section class="metric-card mini-card">
+            <p class="metric-label">저장 및 제출</p>
+            <p class="metric-help" id="serverModeHint">
+              작성 내용은 이 기기에 임시 저장되고, 마지막 제출 시 운영자 결과판에 반영됩니다.
+            </p>
+            <p class="save-status" id="saveStatus" aria-live="polite">임시 저장 대기 중</p>
+            <p class="server-status" id="serverSyncStatus" aria-live="polite">아직 서버 제출 전</p>
+          </section>
+        </aside>
+      </header>
+
+      <nav class="quick-nav" id="stepNav" aria-label="활동 단계"></nav>
+
+      <main class="content">
+        <section class="participant-card" id="participant">
+          <div class="activity-header">
+            <div>
+              <p class="section-kicker">참가 정보</p>
+              <h2>가장 먼저 누가 이 활동을 진행하는지 남겨 주세요</h2>
+            </div>
+          </div>
+
+          <div class="participant-grid">
+            <label class="field">
+              <span>부부 이름 또는 닉네임 <em class="required">*</em></span>
+              <input
+                id="participantName"
+                type="text"
+                maxlength="60"
+                placeholder="예: 김사랑 · 이믿음 부부"
+              />
+            </label>
+            <label class="field">
+              <span>조 / 소속 (선택)</span>
+              <input id="groupName" type="text" maxlength="60" placeholder="예: 2조 / 샬롬교회" />
+            </label>
+            <article class="participant-note">
+              <strong>안내</strong>
+              <p>
+                관리자 화면에서 결과를 구분할 수 있도록 이름이나 닉네임을 적어 주세요.
+                민감한 응답은 참가자 화면에서는 다시 보이지 않고, 최종 제출 시에만 운영자
+                결과판에 저장됩니다.
+              </p>
+            </article>
+            <article class="submission-glance">
+              <p class="metric-label">현재 준비 상태</p>
+              <strong id="submitStateLabel">참가 정보 입력 대기</strong>
+              <p class="metric-help" id="submitHint">
+                이름을 입력하면 활동지 1로 바로 시작할 수 있어요.
+              </p>
+            </article>
+          </div>
+
+          <div class="landing-actions">
+            <a
+              class="button button-primary"
+              id="beginJourney"
+              href="./activity1.html"
+              data-save-before-nav
+            >
+              활동지 1 시작하기
+            </a>
+            <a class="button button-secondary" href="./summary.html" data-save-before-nav>
+              제출 페이지 보기
+            </a>
+          </div>
+          <p class="status-line" id="landingStateHint">
+            이름을 적기 전에는 첫 활동지로 넘어가지 않아요.
+          </p>
+        </section>
+
+        <section class="overview-card" id="overview">
+          <div class="section-heading">
+            <p class="section-kicker">오늘의 흐름</p>
+            <h2>한 장씩 대화를 깊게 만드는 순서</h2>
+          </div>
+          <div class="overview-grid">
+            <article>
+              <strong>1. 지금 상태 보기</strong>
+              <p>함께 웃음, 경청, 이해, 감사, 신앙, 편안함의 정도를 체크합니다.</p>
+            </article>
+            <article>
+              <strong>2. 마음의 말 듣기</strong>
+              <p>끼어들지 않고 끝까지 듣는 연습으로 마음속 진짜 이야기를 꺼냅니다.</p>
+            </article>
+            <article>
+              <strong>3. 다름 이해하기</strong>
+              <p>스트레스 반응 차이를 통해 서로를 오해하던 지점을 다시 해석합니다.</p>
+            </article>
+            <article>
+              <strong>4. 역할 바꾸기</strong>
+              <p>최근 갈등을 상대 입장에서 다시 말해 보며 공감의 폭을 넓힙니다.</p>
+            </article>
+            <article>
+              <strong>5. 축복으로 마무리</strong>
+              <p>감사, 미안함, 앞으로의 다짐을 말로 전하며 오늘을 따뜻하게 닫습니다.</p>
+            </article>
+            <article>
+              <strong>6. DISC로 성향 보기</strong>
+              <p>서로의 기본 성향과 갈등 패턴을 이해하며 이후의 대화 방향을 정리합니다.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

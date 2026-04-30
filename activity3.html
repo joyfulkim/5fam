@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>활동지 3 | 우리 부부 왜 이래?</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=5" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
+    <script src="./app.js?v=5" defer></script>
+  </head>
+  <body data-page="activity3">
+    <div class="background-glow glow-left"></div>
+    <div class="background-glow glow-right"></div>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="pageEyebrow">활동지</p>
+          <h1 class="step-title" id="pageTitle"></h1>
+          <p class="hero-lead" id="pageLead"></p>
+          <div class="hero-actions">
+            <a class="button button-secondary" data-role="prev-step" data-save-before-nav href="./activity2.html">
+              이전 활동지로
+            </a>
+            <a class="button button-primary" data-role="next-step" data-save-before-nav href="./activity4.html">
+              다음 활동지로
+            </a>
+          </div>
+          <div class="hero-note hero-note-stack">
+            <strong>참가 부부</strong>
+            <span id="participantDisplayName">참가자 정보 미입력</span>
+            <span class="participant-subtle" id="participantDisplayGroup">조 / 소속 미입력</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="현재 진행 현황">
+          <section class="metric-card">
+            <p class="metric-label">전체 진행률</p>
+            <div class="metric-value-row">
+              <strong id="progressValue">0%</strong>
+              <span id="completionCount">0 / 6 활동 완료</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p class="metric-help" id="progressLabel"></p>
+          </section>
+          <section class="metric-card accent-card">
+            <p class="metric-label">관계 온도 체크</p>
+            <div class="score-ring">
+              <strong id="connectionScore">-</strong>
+              <span>/ 5.0</span>
+            </div>
+            <p class="metric-help" id="connectionMessage"></p>
+          </section>
+          <section class="metric-card mini-card">
+            <p class="metric-label">저장 및 제출</p>
+            <p class="metric-help" id="serverModeHint">페이지를 이동해도 지금 내용은 임시 저장됩니다.</p>
+            <p class="save-status" id="saveStatus">임시 저장 대기 중</p>
+            <p class="server-status" id="serverSyncStatus">아직 서버 제출 전</p>
+          </section>
+        </aside>
+      </header>
+
+      <nav class="quick-nav" id="stepNav" aria-label="활동 단계"></nav>
+
+      <main class="content">
+        <section class="activity-card" id="activityMount"></section>
+
+        <section class="summary-card page-actions-card">
+          <div class="page-actions-row">
+            <div>
+              <p class="section-kicker">다음 흐름</p>
+              <h2 id="pageActionTitle"></h2>
+              <p class="activity-description" id="pageActionDescription"></p>
+            </div>
+            <div class="page-action-buttons">
+              <a class="button button-secondary" data-role="prev-step" data-save-before-nav href="./activity2.html">
+                이전 활동지로
+              </a>
+              <a class="button button-primary" data-role="next-step" data-save-before-nav href="./activity4.html">
+                다음 활동지로
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
